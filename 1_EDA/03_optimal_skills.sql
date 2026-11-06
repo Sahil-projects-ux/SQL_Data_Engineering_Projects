@@ -1,9 +1,7 @@
 /*
-The objective of this project is to find the most optimal skills for data engineers to learning
-seperated by taking the salary and demand into account
+The objective of this project is to find the most optimal skills for data engineers in USA
+to learn seperated by taking the salary and demand into account
 Question: What are the most optimal skills for data engineers—balancing both demand and salary?
-- Create a ranking column that combines demand count and median salary to identify the most valuable skills.
-- Focus only on remote Data Engineer positions with specified annual salaries.
 - Why?
     - This approach highlights skills that balance market demand and financial reward. It weights core skills appropriately instead of letting rare, outlier skills distort the results.
     - The natural log transformation ensures that both high-salary and widely in-demand skills surface as the most practical and valuable to learn for data engineering careers.
@@ -11,6 +9,7 @@ Question: What are the most optimal skills for data engineers—balancing both d
 
 SELECT 
     sd.skills,
+    jpf.job_country,
     ROUND(MEDIAN(jpf.salary_year_avg), 1) AS median_salary,
     COUNT(jpf.*) AS demand_count,
     ROUND(LN(COUNT(jpf.*)), 1) AS ln_demand_count,
@@ -22,8 +21,10 @@ WHERE
     jpf.job_title_short = 'Data Engineer'
     AND jpf.salary_year_avg IS NOT NULL
     AND jpf.job_work_from_home = True 
+    AND jpf.job_country = 'United States'
 GROUP BY
-    sd.skills
+    sd.skills,
+    jpf.job_country
 HAVING 
     COUNT(sjd.job_id) >= 100
 ORDER BY
@@ -34,55 +35,48 @@ LIMIT 25;
 Here's a breakdown of the most optimal skills for Data Engineers, based on both high demand and high salaries:
 
 Top Skills by Optimal Score:
-- Terraform leads the list with a $184K median salary and 193 postings, resulting in the highest overall "optimal score".
-- Python and SQL dominate demand (over 1100 postings each), with strong median salaries of $135K and $130K, respectively.
-- AWS (783 postings, $137K median), Spark (503 postings, $140K median), and Airflow (386 postings, $150K median) are all highly sought-after cloud and big data technologies.
-- Kafka offers high compensation ($145K median) and solid demand (292 postings).
+- Terraform leads the list with a $192K median salary and 146 postings, resulting in the highest overall "optimal score".
+- Python, AWS and SQL dominate demand (over 500 postings each), with strong median salaries more than 130k.
+- airflow(154k salary and 298 jobs), spark(140k salary and 269 jobs) are highly sought after data pipeline tools
 - Tools like Snowflake, Azure, and Databricks each have 250–475 postings and median salaries between $128–$137K.
+- Snowflake seems to be the more popular data platform than databrick with higher demand and salary.
+- git, kafka and azure all have relatively good optimal score with moderate demand and salary
+- secondary language like java may also prove benefitial in future
+- skills like tableu, Power BI, r all have low optimal core with low salary and demand
 
-DevOps & Engineering Tools:
-- Airflow ($150K), Kubernetes ($150.5K), and Docker ($135K) stand out for their mix of demand and top median salaries.
-- Git ($140K/208 postings) and Github ($135K/127 postings) have broad utility and competitive compensation.
+summary:
+  It seems skill having the highest salary or highest number of demand are not sure optimal skills to learn
+  for data engineers in USA.
+  A skills having high salary may not have high demand and a skill with high demand may not have good salry
+  It seems like skills like terraform, python, airflow, spark etc which have a combination of both demand and salary maybe
+  more optimal for new data engineers
 
-Noteworthy Languages:
-- Java (303 postings, $135K median) and Scala (247 postings, $137K median) remain strong choices for well-paid data engineering roles.
-- Go ($140K/113 postings) is another programming language with excellent compensation.
-
-Databases & Cloud:
-- Redshift ($130K/274 postings), GCP ($136K/196 postings), Hadoop ($135K/198 postings), NoSQL ($134.4K/193 postings), and MongoDB ($135.8K/136 postings) add to a well-rounded data engineering skill set.
-- R, Pyspark, and BigQuery each deliver competitive salaries and meet the threshold for demand.
-
-Summary:
-Skills that consistently appear near the top balance a strong combination of market demand (job security) and financial benefit. Python, SQL, AWS, Spark, Airflow, and Terraform are particularly strategic for both immediate opportunities and longer-term career growth in data engineering.
-
-┌────────────┬───────────────┬──────────────┬─────────────────┬────────────────┐
-│   skills   │ median_salary │ demand_count │ ln_demand_count │ optimal_skills │
-│  varchar   │    double     │    int64     │     double      │     double     │
-├────────────┼───────────────┼──────────────┼─────────────────┼────────────────┤
-│ terraform  │      184000.0 │          193 │             5.0 │           0.97 │
-│ python     │      135000.0 │         1133 │             7.0 │           0.95 │
-│ aws        │      137320.0 │          783 │             7.0 │           0.91 │
-│ sql        │      130000.0 │         1128 │             7.0 │           0.91 │
-│ airflow    │      150000.0 │          386 │             6.0 │           0.89 │
-│ spark      │      140000.0 │          503 │             6.0 │           0.87 │
-│ snowflake  │      135500.0 │          438 │             6.0 │           0.82 │
-│ kafka      │      145000.0 │          292 │             6.0 │           0.82 │
-│ azure      │      128000.0 │          475 │             6.0 │           0.79 │
-│ java       │      135000.0 │          303 │             6.0 │           0.77 │
-│ scala      │      137290.0 │          247 │             6.0 │           0.76 │
-│ git        │      140000.0 │          208 │             5.0 │           0.75 │
-│ kubernetes │      150500.0 │          147 │             5.0 │           0.75 │
-│ databricks │      132750.0 │          266 │             6.0 │           0.74 │
-│ redshift   │      130000.0 │          274 │             6.0 │           0.73 │
-│ gcp        │      136000.0 │          196 │             5.0 │           0.72 │
-│ nosql      │      134415.0 │          193 │             5.0 │           0.71 │
-│ hadoop     │      135000.0 │          198 │             5.0 │           0.71 │
-│ pyspark    │      140000.0 │          152 │             5.0 │            0.7 │
-│ docker     │      135000.0 │          144 │             5.0 │           0.67 │
-│ mongodb    │      135750.0 │          136 │             5.0 │           0.67 │
-│ r          │      134775.0 │          133 │             5.0 │           0.66 │
-│ go         │      140000.0 │          113 │             5.0 │           0.66 │
-│ github     │      135000.0 │          127 │             5.0 │           0.65 │
-│ bigquery   │      135000.0 │          123 │             5.0 │           0.65 │
-└────────────┴───────────────┴──────────────┴─────────────────┴────────────────┘
+┌────────────┬───────────────┬───────────────┬──────────────┬─────────────────┬───────────────┐
+│   skills   │  job_country  │ median_salary │ demand_count │ ln_demand_count │ optimal_score │
+│  varchar   │    varchar    │    double     │    int64     │     double      │    double     │
+├────────────┼───────────────┼───────────────┼──────────────┼─────────────────┼───────────────┤
+│ terraform  │ United States │      192750.0 │          146 │             5.0 │          0.96 │
+│ python     │ United States │      135500.0 │          853 │             6.7 │          0.91 │
+│ aws        │ United States │      140000.0 │          583 │             6.4 │          0.89 │
+│ sql        │ United States │      130000.0 │          850 │             6.7 │          0.88 │
+│ airflow    │ United States │      154000.0 │          298 │             5.7 │          0.88 │
+│ spark      │ United States │      140000.0 │          369 │             5.9 │          0.83 │
+│ snowflake  │ United States │      139500.0 │          352 │             5.9 │          0.82 │
+│ git        │ United States │      150500.0 │          176 │             5.2 │          0.78 │
+│ azure      │ United States │      130000.0 │          358 │             5.9 │          0.76 │
+│ kafka      │ United States │      140000.0 │          189 │             5.2 │          0.73 │
+│ scala      │ United States │      137500.0 │          185 │             5.2 │          0.72 │
+│ databricks │ United States │      135500.0 │          202 │             5.3 │          0.72 │
+│ kubernetes │ United States │      155000.0 │          101 │             4.6 │          0.72 │
+│ java       │ United States │      130000.0 │          214 │             5.4 │           0.7 │
+│ redshift   │ United States │      130000.0 │          198 │             5.3 │          0.69 │
+│ pyspark    │ United States │      140000.0 │          120 │             4.8 │          0.67 │
+│ hadoop     │ United States │      135000.0 │          144 │             5.0 │          0.67 │
+│ nosql      │ United States │      135500.0 │          138 │             4.9 │          0.67 │
+│ gcp        │ United States │      136000.0 │          119 │             4.8 │          0.65 │
+│ r          │ United States │      135289.5 │          116 │             4.8 │          0.64 │
+│ power bi   │ United States │      120070.1 │          111 │             4.7 │          0.57 │
+│ sql server │ United States │      120000.0 │          116 │             4.8 │          0.57 │
+│ tableau    │ United States │      115000.0 │          133 │             4.9 │          0.56 │
+└────────────┴───────────────┴───────────────┴──────────────┴─────────────────┴───────────────┘
 */

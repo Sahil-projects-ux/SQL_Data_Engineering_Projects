@@ -39,9 +39,9 @@ This project analyzes a **data wharehouse** built using star schema design. The 
 
 ## Aalysis Overview
 ### Key Insights
-- 🧠 **Core language:** SQL and Python both appear in more than 28000 job posts, making them most demanded skills  
+- 🧠 **Core language:** SQL and Python both appear in more than 8000 job posts, making them most demanded skills  
 - ☁️ **Cloud Platforms:** AWS and Azure are critical for modern data engineering roles  
-- 🧱 **Infrastructure & Tools:** Kubernetes, Docker and Terraform are associated with premium salaries  
+- 🧱 **Infrastructure & Tools:** Kubernetes and Terraform are associated with premium salaries  
 - 🧱 **Big data tools:** Apache spark shows strong demand with competitive compensation
 
 ## SQL Skills Demonstrated

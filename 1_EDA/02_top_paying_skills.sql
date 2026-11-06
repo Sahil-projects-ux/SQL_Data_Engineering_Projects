@@ -1,17 +1,18 @@
 /*
-The objective of this project is to find which skills pay the highest for data engineers while
+The objective of this project is to find which skills pay the highest for data engineers in USA
+ while focusing on remote positions
 also finding how frequently are those skills demanded
 Question: What are the highest-paying skills for data engineers?
-- Calculate the median salary for each skill required in data engineer positions
-- Focus on remote positions with specified salaries
-- Include skill frequency to identify both salary and demand
-- Why? Helps identify which skills command the highest compensation while also showing 
+- What is the median salary for each skill required for data engineer?
+- How much is the skill frequented to identify both salary and demand?
+- Why is it that way? Helps identify which skills command the highest compensation while also showing 
     how common those skills are, providing a more complete picture for skill development
      priorities
 */
 
 SELECT 
   sd.skills,
+  jpf.job_country,
   ROUND(MEDIAN(jpf.salary_year_avg), 0) AS median_salary,
   COUNT(jpf.*) AS demand_count
 FROM 
@@ -23,8 +24,10 @@ ON sjd.skill_id = sd.skill_id
 WHERE
   jpf.job_title_short = 'Data Engineer'
   AND jpf.job_work_from_home = TRUE
+  AND jpf.job_country = 'United States'
 GROUP BY
- sd.skills
+ sd.skills,
+ jpf.job_country
 HAVING COUNT(jpf.*)>100 
 ORDER BY
   median_salary DESC 
@@ -34,56 +37,56 @@ LIMIT 25;
 Here's a breakdown of the highest-paying skills for Data Engineers:
 
 Points to be noted:
-- Rust is the skill with the highest median salary ($210k) but its 
-  demand is currently very low (only 232)
-- Terraform and Golang both have high median salaries at $184K, 
-  with strong demand (Terraform: 3,248 postings; Golang: 912 postings).
-- Other notable skills with both high pay and moderate-to-high frequency include:
-  - Spring: $175.5K median salary (364 postings)
-  - Neo4j: $170K median salary (277 postings)
-  - GDPR: $169.6K median salary (582 postings)
-  - GraphQL: $167.5K median salary (445 postings)
-  - Kubernetes: $150.5K median salary (4,202 postings)
-  - Airflow: $150K median salary (9,996 postings)
-- Bitbucket, Ruby, Redis, Ansible, and Jupyter all appear in the top 25 for pay, 
+- Terraform sems to be the skill with highest median salary(192k) and still have realtively
+  high number of demand 
+- Skills like spring, jupyter, golang, mongo have high median salary(more than 155k) but still
+  have very less demand(less than 200) 
+- airlfow and git have remarkable salary(around 150k) with way high demand(2110 and 1411)  
+- Notable skills with both high pay and moderate-to-high frequency include:
+  - kubernetes: $155K median salary (960 postings)
+  - looker: $145K median salary (426 postings)
+  - dynamodb: 145k median salary (368 postings)
+- docker, pyspark, elasticsearch, perl, and react all appear in the top 25 for pay, 
   each with hundreds of postings.
-- Most skills on the list are no longer extreme statistical outliers 
-  with just a handful of postings; instead, many show consistently strong demand.
+- Data pipline tools like spark and kafka have very high demand but their median salary is still
+  relatvely low (around 140k)  
+- Most skills on the list relatively low demand while somw skills have more demand
+  comparatively which shows median salary and demand may not have a straight relationship
 
-Takeaway: While the very top-paying skill (Rust) still has less demand than major cloud and data tools,
- most of the top-paying skills have both solid salaries and significant demand. 
-This suggests that learning tools like Terraform, Golang, Spring, Neo4j, 
-and especially core data engineering tools (Airflow, Kubernetes)
- provides a strong balance between compensation and marketability.
-
-┌────────────┬───────────────┬──────────────┐
-│   skills   │ median_salary │ demand_count │
-│  varchar   │    double     │    int64     │
-├────────────┼───────────────┼──────────────┤
-│ rust       │      210000.0 │          232 │
-│ golang     │      184000.0 │          912 │
-│ terraform  │      184000.0 │         3248 │
-│ spring     │      175500.0 │          364 │
-│ neo4j      │      170000.0 │          277 │
-│ gdpr       │      169616.0 │          582 │
-│ zoom       │      168438.0 │          127 │
-│ graphql    │      167500.0 │          445 │
-│ mongo      │      162250.0 │          265 │
-│ fastapi    │      157500.0 │          204 │
-│ django     │      155000.0 │          265 │
-│ bitbucket  │      155000.0 │          478 │
-│ crystal    │      154224.0 │          129 │
-│ atlassian  │      151500.0 │          249 │
-│ c          │      151500.0 │          444 │
-│ typescript │      151000.0 │          388 │
-│ kubernetes │      150500.0 │         4202 │
-│ ruby       │      150000.0 │          736 │
-│ node       │      150000.0 │          179 │
-│ airflow    │      150000.0 │         9996 │
-│ css        │      150000.0 │          262 │
-│ redis      │      149000.0 │          605 │
-│ vmware     │      148798.0 │          136 │
-│ ansible    │      148798.0 │          475 │
-│ jupyter    │      147500.0 │          400 │
-└────────────┴───────────────┴──────────────┘
+Takeaway: The list shows that high salary might not mean high demand and vice versa and learning
+          tools like spring, jupyter or golang which have high salary but less demand might not prvide
+          much opportunities for people looking to be data engineer in USA.
+          Skills like terrafom, airflow, git which have a blend of good salary and high demand may
+          be a better choice for people currently looking to be data engineer
+            
+┌───────────────┬───────────────┬───────────────┬──────────────┐
+│    skills     │  job_country  │ median_salary │ demand_count │
+│    varchar    │    varchar    │    double     │    int64     │
+├───────────────┼───────────────┼───────────────┼──────────────┤
+│ terraform     │ United States │      192750.0 │          965 │
+│ spring        │ United States │      175500.0 │          172 │
+│ jupyter       │ United States │      156250.0 │          129 │
+│ golang        │ United States │      156000.0 │          140 │
+│ mongo         │ United States │      155527.0 │          111 │
+│ ruby          │ United States │      155000.0 │          206 │
+│ gdpr          │ United States │      155000.0 │          120 │
+│ kubernetes    │ United States │      155000.0 │          960 │
+│ graphql       │ United States │      155000.0 │          109 │
+│ bitbucket     │ United States │      155000.0 │          129 │
+│ typescript    │ United States │      155000.0 │          112 │
+│ airflow       │ United States │      154000.0 │         2110 │
+│ c             │ United States │      154000.0 │          159 │
+│ ansible       │ United States │      153000.0 │          122 │
+│ git           │ United States │      150500.0 │         1411 │
+│ redis         │ United States │      150000.0 │          124 │
+│ perl          │ United States │      148750.0 │          104 │
+│ react         │ United States │      145750.0 │          138 │
+│ looker        │ United States │      145000.0 │          426 │
+│ dynamodb      │ United States │      141250.0 │          368 │
+│ spark         │ United States │      140000.0 │         3766 │
+│ kafka         │ United States │      140000.0 │         2018 │
+│ elasticsearch │ United States │      140000.0 │          200 │
+│ pyspark       │ United States │      140000.0 │         1361 │
+│ docker        │ United States │      140000.0 │          868 │
+└───────────────┴───────────────┴───────────────┴──────────────┘
 */
