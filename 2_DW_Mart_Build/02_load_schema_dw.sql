@@ -31,6 +31,7 @@ SELECT skill_id, job_id
 FROM read_csv('https://storage.googleapis.com/sql_de/skills_job_dim.csv',
     AUTO_DETECT = TRUE);
    
+--Checking the total count of data of all the Tables   
 SELECT 'Comany dim' AS Table_Name, COUNT(*) AS total_count FROM company_dim
 UNION ALL
 SELECT 'Skills dim', COUNT(*) FROM skills_dim
