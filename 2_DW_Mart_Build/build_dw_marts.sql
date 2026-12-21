@@ -5,3 +5,6 @@
 
 --Step 2: Load Data to the Table
 .read 02_load_schema_dw.sql
+
+--Step 3: Creating Job Postings Flat Table
+.read 03_build_flat_mart.sql
