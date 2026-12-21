@@ -8,3 +8,6 @@
 
 --Step 3: Creating Job Postings Flat Table
 .read 03_build_flat_mart.sql
+
+--Step 4: Mart -Create skills demand mart
+.read 04_create_skills_mart.sql
